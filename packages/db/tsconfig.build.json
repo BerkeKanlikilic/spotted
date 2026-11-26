@@ -1,0 +1,11 @@
+// Compiles the client (and the generated Prisma client under src/generated) to dist/ with types.
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "declaration": true
+  },
+  "include": ["src"],
+  "exclude": ["src/testing.ts"]
+}

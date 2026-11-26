@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/src/generated
+**/.next
+.git
+.env
+.env.*
+!.env.example
+*.db
+*.log
+**/reports
+**/watchlist-suggestions*.csv
+**/alias-suggestions*.csv
+apps/web/tests

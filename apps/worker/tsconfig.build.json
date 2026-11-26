@@ -1,0 +1,11 @@
+// Production build (Dockerfile): compiles src/ and scripts/ to dist/ so the worker runs on plain
+// `node` (no tsx/esbuild in memory). Workspace packages resolve to their built dist/ (no
+// "@spotted/source" condition here): build them first (`pnpm build` at the root does, in order).
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist"
+  },
+  "include": ["src", "scripts"]
+}

@@ -1,0 +1,384 @@
+// Prisma ORM 7 + PostgreSQL (driver adapter: @prisma/adapter-pg). Client is generated into src/generated/prisma.
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  // Explicit, not inferred from tsconfig (absent when the Docker build runs postinstall):
+  // compiled dist/ must import .js files.
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum GameMode {
+  alert // coverage items + Discord moderation (the workspace's own game)
+  observe // record silently (benchmark / research games)
+}
+
+enum MatchSource {
+  category // stream was in the game's own category
+  title // the title matched a name keyword (streams: in a fallback category)
+  alias // the title matched only one of the game's aliases
+  description // videos: only the description named the game
+  steam_link // videos: the description links the game's Steam page (highest confidence)
+  creator_stream // clips: from the time window of an approved stream of a game without a category
+}
+
+enum CoverageType {
+  stream
+  video
+  clip
+}
+
+// Moderation state of a coverage item. Only approved_* and auto_approved count in stats;
+// rejected and blocked are kept as labelled false positives.
+enum CoverageStatus {
+  pending
+  approved_shared
+  approved_silent
+  rejected
+  blocked
+  auto_approved
+}
+
+enum WorkspaceKind {
+  personal // a user's own workspace (created at first sign-in)
+  research // internal: the observe watchlist that measures matching; never alerts, hidden from public stats
+}
+
+enum MemberRole {
+  owner
+  member
+}
+
+// Plan limits are data. Only "free" exists for now (seeded by the migration).
+model Plan {
+  id                         String      @id
+  name                       String
+  maxGames                   Int // alert games per workspace (observe research games don't count)
+  maxKeywords                Int         @default(3) // per tracker; the research workspace is exempt
+  maxAliases                 Int         @default(5)
+  youtubeSearchIntervalHours Int
+  sources                    String[] // platforms the plan may use
+  workspaces                 Workspace[]
+}
+
+// The tenant: tracked games and their settings, block rules, coverage and limits belong to one.
+// "default" is seeded for the instance owner (`pnpm workspace claim`), "research" holds observe games.
+model Workspace {
+  id               String          @id @default(cuid())
+  name             String
+  kind             WorkspaceKind   @default(personal)
+  planId           String
+  // The Discord server the bot posts to for this workspace (one workspace per server).
+  discordGuildId   String?         @unique
+  discordGuildName String?
+  // Pre-assigned owner: the first sign-in with this Discord id becomes the workspace's owner instead
+  // of getting a new personal workspace (`pnpm workspace claim`; how the instance owner reaches "default").
+  claimDiscordId   String?
+  // Onboarding finished: the test alert reached the chosen channels.
+  onboardedAt      DateTime?
+  createdAt        DateTime        @default(now())
+  plan             Plan            @relation(fields: [planId], references: [id])
+  language         String          @default("en") // what the bot posts, as a locale code
+  games            WorkspaceGame[]
+  blockRules       BlockRule[]
+  coverageItems    CoverageItem[]
+  memberships      Membership[]
+}
+
+// A person, signed in with Discord (the only sign-in). Better Auth's user table: name, email,
+// emailVerified, image (column "avatar") and the timestamps are its core fields.
+model User {
+  id               String       @id @default(cuid())
+  name             String // display name (Discord global name, else username)
+  // Better Auth requires a unique email; Discord's `email` scope isn't requested, so it is a
+  // placeholder "<discordId>@discord.placeholder.invalid" (never mailed).
+  email            String       @unique
+  emailVerified    Boolean      @default(false)
+  avatar           String? // avatar URL (Better Auth's `image`)
+  username         String? // Discord username (handle)
+  // Server-owned (set from the linked Discord account, never from request input):
+  discordId        String?      @unique
+  discordCreatedAt DateTime? // from the Discord user id (a snowflake): the account-age abuse guard
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  memberships      Membership[]
+  sessions         Session[]
+  accounts         Account[]
+}
+
+// Better Auth: a signed-in browser. `token` is the session cookie's value.
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// Better Auth: a linked sign-in method — here always providerId "discord", accountId = the Discord
+// user id. The OAuth tokens (`identify guilds`) list the servers the user manages.
+model Account {
+  id                    String    @id @default(cuid())
+  userId                String
+  accountId             String
+  providerId            String
+  accessToken           String?
+  refreshToken          String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  idToken               String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+// Better Auth: short-lived values (OAuth state).
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+// User ↔ workspace. One owner per workspace for now; `member` is ready for team invites.
+model Membership {
+  id          String     @id @default(cuid())
+  userId      String
+  workspaceId String
+  role        MemberRole @default(owner)
+  createdAt   DateTime   @default(now())
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, workspaceId])
+  @@index([workspaceId])
+}
+
+// A game, global: one row per Steam app however many workspaces track it, polled once.
+// First-class so other Graybox modules can attach to it later.
+model Game {
+  id                 String          @id @default(cuid())
+  steamAppId         Int?            @unique
+  name               String
+  // Cached category resolution; missing ones are re-resolved every ~6h (categoryCheckedAt).
+  twitchCategoryId   String?
+  kickCategoryId     String?
+  categoryCheckedAt  DateTime?
+  // Category readiness (Twitch builds its categories from IGDB): checked daily while anything is missing.
+  igdbId             Int?
+  readinessCheckedAt DateTime?
+  // YouTube: last daily search (the next one asks for videos published since, minus an overlap).
+  youtubeSearchedAt  DateTime?
+  // Twitch clips by category: last check (the next one asks for clips since then, minus an overlap).
+  clipsCheckedAt     DateTime?
+  createdAt          DateTime        @default(now())
+  trackers           WorkspaceGame[]
+  sightings          Sighting[]
+  coverageItems      CoverageItem[]
+}
+
+// One workspace tracking one game: everything per tenant. The poller polls each Game once; a
+// stream or video becomes a CoverageItem for every alert tracker whose own keywords/aliases match
+// (and its own reject words don't), with that workspace's block rules deciding its status.
+model WorkspaceGame {
+  id                         String         @id @default(cuid())
+  workspaceId                String
+  gameId                     String
+  keywords                   String[] // the name and its variants (matchSource `title`)
+  aliases                    String[]       @default([]) // what people call it instead (matchSource `alias`)
+  rejectWords                String[]       @default([]) // a title containing one of these never matches
+  mode                       GameMode       @default(observe)
+  isActive                   Boolean        @default(true)
+  // Discord channel ids. Shares go to the type's channel, else the fallback channel.
+  moderationChannelId        String?
+  streamChannelId            String?
+  videoChannelId             String?
+  clipChannelId              String?
+  fallbackChannelId          String?
+  minViewers                 Int            @default(0) // auto-approved streams are shared from this peak
+  autoApproveCategoryMatches Boolean        @default(true)
+  createdAt                  DateTime       @default(now())
+  workspace                  Workspace      @relation(fields: [workspaceId], references: [id])
+  game                       Game           @relation(fields: [gameId], references: [id])
+  coverageItems              CoverageItem[]
+
+  @@unique([workspaceId, gameId])
+  @@index([gameId])
+}
+
+// Accumulates from every sighting — seed of the future creator database.
+model Creator {
+  id            String         @id @default(cuid())
+  platform      String
+  platformId    String
+  displayName   String
+  url           String
+  language      String?
+  // YouTube channels whose public RSS feed is polled (no quota): any channel with an approved
+  // YouTube item, or added by hand.
+  rssWatched    Boolean        @default(false)
+  rssCheckedAt  DateTime?
+  firstSeenAt   DateTime       @default(now())
+  lastSeenAt    DateTime       @updatedAt
+  sightings     Sighting[]
+  coverageItems CoverageItem[]
+
+  @@unique([platform, platformId])
+}
+
+model Sighting {
+  id            String         @id @default(cuid())
+  gameId        String
+  creatorId     String
+  platform      String
+  streamId      String
+  title         String // as first seen
+  // Every distinct title seen, first one included (capped), so matching can be re-run on history.
+  titles        String[]       @default([])
+  viewerCount   Int // as first seen
+  peakViewers   Int // raised when a later poll sees more viewers
+  startedAt     DateTime
+  matchSource   MatchSource
+  // Would title matching alone have caught this stream? Computed for every sighting; for
+  // `category` sightings this is the research signal (title-match recall).
+  titleMatches  Boolean
+  language      String?
+  // Kept so a retried notification renders the same embed.
+  categoryName  String?
+  thumbnailUrl  String?
+  firstSeenAt   DateTime       @default(now())
+  // Set explicitly when a poll sees the stream again (not @updatedAt: delivering a late
+  // alert must not make an ended stream look live).
+  lastSeenAt    DateTime       @default(now())
+  notifiedAt    DateTime?
+  game          Game           @relation(fields: [gameId], references: [id])
+  creator       Creator        @relation(fields: [creatorId], references: [id])
+  coverageItems CoverageItem[]
+
+  // Dedup lives here: restarts never re-ping.
+  @@unique([platform, streamId, gameId])
+  @@index([gameId, notifiedAt])
+}
+
+// What the product shows a user: one stream or video of a workspace's game. Streams of alert games
+// get one per sighting and tracking workspace; videos are created directly. Metadata is a snapshot at discovery —
+// streams end and videos get deleted, the record must survive.
+model CoverageItem {
+  id                  String         @id @default(cuid())
+  workspaceId         String
+  gameId              String
+  workspaceGameId     String // the tracker it belongs to (channels, policy)
+  platform            String
+  type                CoverageType
+  externalId          String // stream id / video id
+  sightingId          String?
+  creatorId           String
+  url                 String
+  title               String
+  creatorName         String
+  thumbnailUrl        String?
+  viewers             Int? // stream viewers / video views at discovery
+  peakViewers         Int? // streams: highest seen (decides the minViewers share)
+  language            String?
+  categoryName        String?
+  publishedAt         DateTime // stream start / video upload
+  matchSource         MatchSource
+  matchedKeyword      String?
+  needsModeration     Boolean        @default(false) // matched only on a generic keyword
+  isTest              Boolean        @default(false) // onboarding's sample item: never in stats, feeds or exports
+  status              CoverageStatus
+  moderatedBy         String? // "discord:<userId>:<name>", "auto", "rule:<blockRuleId>"
+  moderatedAt         DateTime?
+  moderationChannelId String?
+  moderationMessageId String?
+  shareChannelId      String?
+  shareMessageId      String?
+  sharedAt            DateTime?
+  // Set while one worker posts this item (old and new deploys overlap briefly); expires.
+  claimedAt           DateTime?
+  discoveredAt        DateTime       @default(now())
+  // YouTube API data (title, channel name, thumbnail, views) is kept 30 days at most, then
+  // refreshed or deleted (Developer Policies III.E.4): last fetch, and when the video was found
+  // gone and its API data removed.
+  apiFetchedAt        DateTime?
+  apiDataRemovedAt    DateTime?
+  // Streams of games without a category: last check of the broadcaster's clips in the stream's window.
+  clipsCheckedAt      DateTime?
+  workspace           Workspace      @relation(fields: [workspaceId], references: [id])
+  game                Game           @relation(fields: [gameId], references: [id])
+  workspaceGame       WorkspaceGame  @relation(fields: [workspaceGameId], references: [id])
+  creator             Creator        @relation(fields: [creatorId], references: [id])
+  sighting            Sighting?      @relation(fields: [sightingId], references: [id])
+
+  @@unique([workspaceId, gameId, platform, externalId])
+  @@index([status, discoveredAt])
+  @@index([creatorId])
+  @@index([sightingId])
+  @@index([workspaceGameId])
+}
+
+// A source a workspace never wants to see again. Checked before an item is created.
+model BlockRule {
+  id          String    @id @default(cuid())
+  workspaceId String
+  platform    String? // with channelId
+  channelId   String? // the platform's channel id (Creator.platformId)
+  domain      String? // reserved for web coverage
+  reason      String?
+  createdBy   String
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+
+  @@unique([workspaceId, platform, channelId])
+}
+
+// API quota used per provider and quota day: "youtube:2026-10-17" is a Pacific Time day (Google
+// resets YouTube quota at midnight PT).
+model ApiQuota {
+  id        String   @id
+  searches  Int      @default(0) // search.list calls (their own bucket: 100/day)
+  units     Int      @default(0) // all other calls (videos.list = 1 unit; 10,000/day)
+  updatedAt DateTime @updatedAt
+}
+
+// Small worker bookkeeping that must survive restarts, e.g. "heartbeat.lastSentAt".
+// Emails left while sign-ups are closed (MAX_USERS); used only to say Spotted is open.
+model Waitlist {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  language  String   @default("en")
+  createdAt DateTime @default(now())
+}
+
+model WorkerState {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+// Responses from Steam's unofficial store endpoints (admin scripts only), so reruns and
+// re-reviews don't hit Steam again. Key: "appdetails:<appId>" or "storesearch:<term>".
+model SteamCache {
+  key       String   @id
+  data      Json
+  fetchedAt DateTime @default(now())
+}

@@ -1,0 +1,18 @@
+// `pnpm typecheck`: the worker, the packages, their tests and the root config files, all from source.
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "customConditions": ["@spotted/source"]
+  },
+  "include": [
+    "apps/worker/src",
+    "apps/worker/scripts",
+    "apps/worker/tests",
+    "packages/*/src",
+    "packages/*/tests",
+    "packages/*/*.ts",
+    "*.ts"
+  ]
+}

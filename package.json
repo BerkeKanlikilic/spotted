@@ -1,0 +1,50 @@
+{
+  "name": "spotted",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Finds streams and videos of indie games on Twitch, Kick and YouTube; coverage of a workspace's game goes through a Discord moderation queue.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.11"
+  },
+  "scripts": {
+    "dev": "pnpm -F @spotted/worker dev",
+    "web": "pnpm -F @spotted/web dev",
+    "start": "pnpm -F @spotted/worker start",
+    "build": "pnpm -r build",
+    "typecheck": "tsc --noEmit -p tsconfig.json && pnpm -F @spotted/web typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:migrate": "pnpm -F @spotted/db migrate:dev",
+    "db:deploy": "pnpm -F @spotted/db migrate:deploy",
+    "db:generate": "pnpm -F @spotted/db generate",
+    "db:studio": "pnpm -F @spotted/db studio",
+    "test:discord": "pnpm -F @spotted/worker test:discord",
+    "check:providers": "pnpm -F @spotted/worker check:providers",
+    "game": "pnpm -F @spotted/worker game",
+    "watchlist:suggest": "pnpm -F @spotted/worker watchlist:suggest",
+    "watchlist:import": "pnpm -F @spotted/worker watchlist:import",
+    "report:accuracy": "pnpm -F @spotted/worker report:accuracy",
+    "report:title-only": "pnpm -F @spotted/worker report:title-only",
+    "report:keywords": "pnpm -F @spotted/worker report:keywords",
+    "aliases:suggest": "pnpm -F @spotted/worker aliases:suggest",
+    "aliases:import": "pnpm -F @spotted/worker aliases:import",
+    "block": "pnpm -F @spotted/worker block",
+    "discord:channels": "pnpm -F @spotted/worker discord:channels",
+    "coverage:e2e": "pnpm -F @spotted/worker coverage:e2e",
+    "youtube": "pnpm -F @spotted/worker youtube",
+    "workspace": "pnpm -F @spotted/worker workspace",
+    "dev:session": "pnpm -F @spotted/worker dev:session"
+  },
+  "dependencies": {
+    "prisma": "7.10.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  },
+  "packageManager": "pnpm@9.15.9"
+}

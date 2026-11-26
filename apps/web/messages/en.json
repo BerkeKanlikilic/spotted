@@ -1,0 +1,435 @@
+{
+  "Meta": {
+    "description": "Know when someone streams or posts about your indie game, in your Discord."
+  },
+  "Common": {
+    "language": "Language",
+    "saved": "Saved.",
+    "saving": "Saving…",
+    "continue": "Continue",
+    "close": "Close",
+    "older": "Older",
+    "category": "category",
+    "titleOnly": "title only",
+    "steam": "Steam {id}"
+  },
+  "Legal": {
+    "home": "Back to Spotted",
+    "draft": "Draft: this page hasn’t had a legal review yet.",
+    "englishOnly": "This page is in English for now.",
+    "privacyTitle": "Privacy policy",
+    "termsTitle": "Terms of service"
+  },
+  "Waitlist": {
+    "label": "Email address",
+    "placeholder": "you@yourgame.com",
+    "submit": "Join the waitlist",
+    "note": "We’ll only use this to tell you Spotted is open.",
+    "ok": "You’re on the list. We’ll email you when Spotted opens.",
+    "invalid": "Enter a valid email address.",
+    "slow": "Too many tries. Wait a minute and try again."
+  },
+  "SignIn": {
+    "button": "Sign in with Discord",
+    "opening": "Opening Discord…"
+  },
+  "Home": {
+    "title": "Spotted: know the moment someone plays your game",
+    "byline": "open source",
+    "headline": "Someone’s playing your game.",
+    "lede": "Spotted finds streams, videos and clips of your indie game on Twitch, Kick and YouTube, and tells you in Discord.",
+    "startFree": "Start free with Discord",
+    "scopes": "Free for one game. Set up in five minutes.",
+    "closed": "New sign-ups are paused for now. Leave your email and we’ll tell you when they open. Already have an account? Sign in below.",
+    "cta": "Go see who’s playing.",
+    "footer": "Spotted is open source.",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "errors": {
+      "sign-in": "Signing in with Discord didn’t work. Try again.",
+      "access_denied": "You cancelled the Discord sign-in.",
+      "other": "Signing in didn’t work. Try again."
+    },
+    "approve": "Approve & Share",
+    "reject": "Reject",
+    "share": "Approve & Share",
+    "block": "Block",
+    "sampleNote": "Sample alerts. The creators and games are made up.",
+    "cards": {
+      "one": {
+        "title": "first time playing this tiny horror game",
+        "meta": "ayla_plays, 37 viewers, live now"
+      },
+      "two": {
+        "title": "I tried the weirdest demo on Steam",
+        "meta": "mert_exe, new video"
+      },
+      "three": {
+        "title": "we have to escape the train??",
+        "meta": "noctis_live, 12 viewers, live now"
+      }
+    },
+    "problem": {
+      "title": "Most streams never say your game’s name.",
+      "body": "We measured 24,529 streams of about 40 games over a week. Only one title in three named the game. Scrolling Twitch won’t find the rest. Spotted watches your game’s category too, and looks in the places you wouldn’t.",
+      "listLabel": "Sample stream titles that don’t name the game",
+      "titles": {
+        "one": "spooky friday with chat!!",
+        "two": "trying something new today",
+        "three": "indie horror night 👻"
+      }
+    },
+    "how": {
+      "title": "Set up in five minutes",
+      "channels": {
+        "moderation": "#moderation",
+        "streams": "#streams",
+        "videos": "#videos"
+      },
+      "step1": {
+        "title": "1. Paste your Steam link",
+        "body": "We find your game and suggest the names to watch for. Demos work too."
+      },
+      "step2": {
+        "title": "2. Add the bot to your Discord",
+        "body": "Pick a private channel to check results, and channels for sharing them."
+      },
+      "step3": {
+        "title": "3. Approve what you love",
+        "body": "One click shares it with your community. One click blocks a channel for good."
+      }
+    },
+    "receipts": {
+      "title": "Keep the receipts.",
+      "body": "Every approved stream, video and clip stays in your dashboard, with the title and audience from the moment we found it. Export it all as a CSV when a publisher, a festival or your press kit asks.",
+      "caption": "A sample chart. Yours shows your approved coverage per day."
+    },
+    "faq": {
+      "title": "Questions",
+      "free": {
+        "q": "Is it free?",
+        "a": "Yes, for one game. We may add paid plans later, and we’ll tell you before anything you use costs money."
+      },
+      "discord": {
+        "q": "Do I need a Discord server?",
+        "a": "Yes. Alerts arrive there, so you’ll need a server you manage. You can create a private one in a minute."
+      },
+      "category": {
+        "q": "My game has no Twitch category yet. Will it work?",
+        "a": "Yes, by reading stream titles, so you won’t see everything. When a category appears, we switch to it and tell you."
+      },
+      "accuracy": {
+        "q": "Will it find things that aren’t my game?",
+        "a": "Sometimes, especially if your game’s name uses common words. Those wait for your approval, and you can block a channel with one click."
+      },
+      "turkey": {
+        "q": "Discord is blocked where I am.",
+        "a": "Spotted runs on our servers, so your alerts are still sent. You’ll need your own way of reaching Discord to read them."
+      }
+    }
+  },
+  "App": {
+    "workspace": "Workspace",
+    "signOut": "Sign out",
+    "nav": {
+      "label": "Main",
+      "overview": "Overview",
+      "coverage": "Coverage",
+      "moderation": "Moderation",
+      "settings": "Settings"
+    }
+  },
+  "Status": {
+    "pending": "Pending",
+    "approved_shared": "Shared",
+    "approved_silent": "Approved silently",
+    "auto_approved": "Auto-approved",
+    "rejected": "Rejected",
+    "blocked": "Blocked"
+  },
+  "ModerateButtons": {
+    "share": "Approve & Share",
+    "silent": "Approve Silently",
+    "reject": "Reject",
+    "block": "Block",
+    "blockConfirm": "Block {creator}? Their future coverage won’t show up; you can unblock them in Settings."
+  },
+  "CoverageCard": {
+    "generic": "Generic name: check carefully",
+    "removed": "(video removed from YouTube)",
+    "untitled": "(untitled)",
+    "unknownChannel": "Unknown channel",
+    "viewers": "{count, plural, one {# viewer} other {# viewers}}",
+    "views": "{count, plural, one {# view} other {# views}}",
+    "match": {
+      "category": "In the game’s category",
+      "title": "Title names the game",
+      "alias": "Title uses an alias",
+      "description": "Description names the game",
+      "steam_link": "Links the Steam page",
+      "creator_stream": "Clipped during an approved stream; it may show another game"
+    }
+  },
+  "CoverageFilters": {
+    "game": "Game",
+    "allGames": "All games",
+    "platform": "Platform",
+    "type": "Type",
+    "status": "Status",
+    "all": "All",
+    "streams": "Streams",
+    "videos": "Videos",
+    "clips": "Clips",
+    "from": "From",
+    "to": "To",
+    "apply": "Apply"
+  },
+  "CoveragePage": {
+    "title": "Coverage",
+    "lede": "Every stream and video we found, as it looked when we found it.",
+    "export": "Export approved (CSV)",
+    "emptyTitle": "Nothing here",
+    "emptyBody": "No coverage matches these filters yet."
+  },
+  "DashboardPage": {
+    "metaTitle": "Dashboard",
+    "title": "Your games",
+    "lede": "Streams and videos of these games come to your Discord.",
+    "setupUnfinished": "Setup isn’t finished yet. <link>Continue setting up</link>.",
+    "noGameTitle": "No game yet",
+    "noGameBody": "Adding your game from its Steam page comes next.",
+    "tracking": "tracking",
+    "paused": "paused",
+    "noSteam": "No Steam app",
+    "approved": "Approved coverage",
+    "days": "{count} days",
+    "items": "Approved items",
+    "itemsNote": "Streams and videos",
+    "peak": "Highest peak",
+    "peakNote": "Viewers on one stream",
+    "total": "Total viewers",
+    "totalNote": "Stream peaks added up",
+    "noApproved": "No approved coverage in this period yet.",
+    "topCreators": "Top creators",
+    "creator": "Creator",
+    "itemsColumn": "Items",
+    "peakColumn": "Peak viewers"
+  },
+  "DailyChart": {
+    "label": "Approved coverage per day by platform; the table below has the numbers",
+    "noCoverage": "No coverage",
+    "showTable": "Show as a table",
+    "day": "Day"
+  },
+  "ModerationPage": {
+    "title": "Moderation",
+    "nothing": "Nothing waiting.",
+    "waiting": "{count, number} waiting.",
+    "lede": "Same actions as the Discord buttons; each place updates the other.",
+    "emptyTitle": "All caught up",
+    "emptyBody": "New possible coverage shows up here and in your Discord moderation channel."
+  },
+  "OnboardingPage": {
+    "metaTitle": "Set up",
+    "title": "Set up Spotted",
+    "lede": "Five short steps; you can leave and come back, your progress is kept.",
+    "trackedWith": "Tracked with: {keywords}.",
+    "trackedWithAliases": "Tracked with: {keywords}; aliases {aliases}.",
+    "noBot": "The Discord bot isn’t configured on this server yet (DISCORD_BOT_TOKEN).",
+    "serversError": "Couldn’t load your Discord servers ({error}). Signing out and in again usually fixes it.",
+    "connected": "Bot added and server connected.",
+    "connectFirst": "Connect a Discord server first (<link>Discord step</link>).",
+    "channelsError": "Couldn’t read the channels of {server}: {error}"
+  },
+  "Stepper": {
+    "game": "Game",
+    "readiness": "Readiness",
+    "discord": "Discord",
+    "channels": "Channels",
+    "test": "Test"
+  },
+  "GameStep": {
+    "title": "Add your game",
+    "lede": "Paste its Steam store link (or app id). A demo’s link works too: we track the full game.",
+    "inputLabel": "Steam store link or app id",
+    "find": "Find",
+    "demoNote": "Demo link: we track the full game.",
+    "keywords": "Keywords",
+    "keywordsHelp": "Stream and video titles naming the game this way are caught (case, accents and spacing don’t matter).",
+    "keywordPlaceholder": "Add a keyword and press Enter",
+    "aliases": "Aliases (optional)",
+    "aliasesHelp": "What players call it instead, e.g. a nickname or abbreviation.",
+    "aliasPlaceholder": "Add an alias and press Enter",
+    "generic": "“{words}” is a common word, so titles using it in other ways would match too. Those matches always wait for your approval, and an alias like “{first} game” helps.",
+    "track": "Track {game}"
+  },
+  "ReadinessStep": {
+    "title": "How well can we find {name}?",
+    "lede": "Platforms find streams by category when a game has one, and by title otherwise. We re-check daily and switch automatically.",
+    "twitch": {
+      "found": "Twitch has a category for {name}: every stream in it is tracked, whatever its title.",
+      "missingOnIgdb": "No Twitch category yet. Streams whose title names the game are still found (in our measurements, about a third of a game’s streams). Twitch builds its categories from IGDB, so your game is on IGDB already; Twitch usually adds it after launch or once it gets attention. <help>Twitch’s help page</help> explains it.",
+      "missingNoIgdb": "No Twitch category yet. Streams whose title names the game are still found (in our measurements, about a third of a game’s streams). Twitch builds its categories from IGDB, so <igdb>add your game on IGDB</igdb> (reviewed by IGDB’s moderators). <help>Twitch’s help page</help> explains it.",
+      "unknown": "We couldn’t check Twitch right now. Title matching works either way; we check again daily."
+    },
+    "kick": {
+      "found": "Kick has a category for {name}: every stream in it is tracked.",
+      "missing": "No Kick category yet; streams are found by title. Kick adds categories on request: email <mail>{email}</mail> with your game’s name and Steam link (<help>Kick’s help page</help>).",
+      "unknown": "We couldn’t check Kick right now. Title matching works either way; we check again daily."
+    },
+    "youtube": "Searched once a day for videos naming the game or linking its Steam page."
+  },
+  "DiscordStep": {
+    "title": "Connect your Discord server",
+    "lede": "The bot posts new coverage there. It asks only to see the channels you give it, send messages and embed links. Servers where you have Manage Server are listed.",
+    "connectedTo": "Connected to <b>{name}</b>.",
+    "noServers": "You don’t manage any Discord server yet. Create one in Discord (the + in the server list), then reload this page.",
+    "connected": "connected",
+    "botIn": "bot is in",
+    "connect": "Connect",
+    "connecting": "Connecting…",
+    "addBot": "Add bot",
+    "checkHint": "Added it in another tab? Check now.",
+    "checkAgain": "Check again",
+    "checking": "Checking…"
+  },
+  "ChannelsStep": {
+    "privateTag": "(private)",
+    "cantPost": "bot can’t post",
+    "choose": "Choose a channel…",
+    "title": "Pick channels in {server}",
+    "lede": "The moderation channel gets possible coverage with Approve / Reject / Block buttons; approved coverage is shared to your share channels.",
+    "noChannels": "The bot can’t see any text channel in {server}. Check its role, then reload.",
+    "moderation": "Moderation channel",
+    "publicWarning": "Everyone in the server can see this channel, and anyone who sees it can click its buttons. A private channel for moderators is safer.",
+    "single": "One channel for all shares (streams, videos and clips)",
+    "share": "Share channel",
+    "streams": "Streams",
+    "videos": "Videos",
+    "clips": "Clips",
+    "missing": "The bot lacks <b>{permissions}</b> in #{channel}. Give its role that permission in the channel settings, or pick another channel.",
+    "save": "Save channels",
+    "permission": {
+      "View Channel": "View Channel",
+      "Send Messages": "Send Messages",
+      "Embed Links": "Embed Links"
+    }
+  },
+  "TestStep": {
+    "title": "Send a test alert",
+    "lede": "A sample share goes to each share channel, and a sample stream with working buttons to the moderation channel. Click one of its buttons in Discord to see moderation work.",
+    "posted": "Posted to {channel}.",
+    "aChannel": "a channel",
+    "done": "You’re set up. New coverage of your game will show up in Discord as it’s found.",
+    "sending": "Sending…",
+    "send": "Send test alert",
+    "again": "Send another test",
+    "dashboard": "Go to the dashboard"
+  },
+  "SettingsPage": {
+    "title": "Settings",
+    "yourServer": "your server",
+    "channelsError": "Couldn’t read the channels of {server}: {error}",
+    "connectHint": "Connect your Discord server to change channels here (<link>Discord step</link>).",
+    "unknownChannel": "Unknown channel"
+  },
+  "MatchingForm": {
+    "title": "Matching",
+    "lede": "How titles are matched to your game, as whole words. Reject words veto a match.",
+    "saved": "Saved. The next poll uses these.",
+    "keywords": "Keywords",
+    "keywordsHelp": "Your game’s name, or parts of it.",
+    "keywordPlaceholder": "Your game’s name",
+    "aliases": "Aliases",
+    "aliasesHelp": "Other names for this game, like nicknames and translations. Not other games.",
+    "aliasPlaceholder": "Nicknames, translations",
+    "rejectWords": "Reject words",
+    "rejectPlaceholder": "Another game with a similar name",
+    "save": "Save matching"
+  },
+  "PolicyForm": {
+    "title": "Moderation rules",
+    "lede": "What can skip the moderation queue.",
+    "auto": "Auto-approve streams in my game’s own category",
+    "minViewers": "Minimum viewers to auto-share",
+    "save": "Save rules"
+  },
+  "BotLanguageForm": {
+    "title": "Language of Discord messages",
+    "lede": "What the bot writes in your server. The dashboard follows your own language choice.",
+    "label": "Language",
+    "save": "Save language"
+  },
+  "BlockList": {
+    "title": "Blocked channels",
+    "lede": "Their coverage is kept out of your queue. Unblocking applies to new coverage only.",
+    "none": "No channels blocked.",
+    "view": "{count, plural, one {View # blocked channel} other {View # blocked channels}}",
+    "dialogTitle": "Blocked channels ({count})",
+    "searchLabel": "Search blocked channels",
+    "searchPlaceholder": "Search channels",
+    "unblock": "Unblock",
+    "noMatch": "No blocked channel matches “{query}”."
+  },
+  "ReadinessPanel": {
+    "title": "Readiness",
+    "lastChecked": "Last checked {time} UTC; we re-check daily.",
+    "notChecked": "Not checked yet.",
+    "recheck": "Re-check now",
+    "checking": "Checking…"
+  },
+  "TagInput": {
+    "remove": "Remove {item}"
+  },
+  "Errors": {
+    "tooFast": "Too many requests. Wait a minute and try again.",
+    "unknownAction": "Unknown action.",
+    "noDiscordLink": "Your Discord account isn’t linked; sign out and in again.",
+    "itemGone": "This coverage item no longer exists.",
+    "noBot": "The Discord bot is not configured on this server (DISCORD_BOT_TOKEN).",
+    "steamRef": "Paste your game’s Steam store link (store.steampowered.com/app/…) or its app id.",
+    "steamNotFound": "Steam has no app with that id, or it’s hidden from the US store.",
+    "planLimit": "The free plan covers one game, and this workspace already has one.",
+    "gameExists": "This workspace already tracks that game.",
+    "addGameFirst": "Add your game first.",
+    "checkLists": "Check the lists.",
+    "minViewers": "Minimum viewers must be a whole number of 0 or more.",
+    "notBlocked": "This channel isn’t blocked any more.",
+    "badLanguage": "Pick one of the languages in the list.",
+    "guildTaken": "This Discord server is already connected to another Spotted workspace.",
+    "word": {
+      "keywordLimit": "Your plan allows {limit} keywords per game.",
+      "aliasLimit": "Your plan allows {limit} aliases per game.",
+      "keywordLength": "Keep keywords under {max} characters.",
+      "aliasLength": "Keep aliases under {max} characters.",
+      "noKeyword": "A game needs at least one keyword.",
+      "notInName": "“{word}” isn’t part of your game’s name. Keywords come from the name; nicknames and translations go in aliases.",
+      "tooCommon": "“{word}” is too common to match on by itself. Use a longer phrase, like “{example}”.",
+      "otherGame": "“{word}” is another game ({game}). A workspace’s plan covers its own games only."
+    },
+    "account": {
+      "unknownAge": "We couldn’t read your Discord account’s age. Sign out and in again.",
+      "tooNew": "Your Discord account is {age, plural, one {# day} other {# days}} old. To keep the free plan fair, accounts need to be {minDays} days old to add a game. You can add yours in {left, plural, one {# day} other {# days}}."
+    },
+    "connect": {
+      "not-manager": "You need the Manage Server permission on that server to connect it.",
+      "bot-missing": "The bot is not in that server yet. Add it, then check again.",
+      "taken": "This Discord server is already connected to another Spotted workspace."
+    },
+    "channels": {
+      "no-game": "Add your game first.",
+      "no-guild": "Connect a Discord server first.",
+      "bad-channel": "Pick text channels of your connected server.",
+      "no-share": "Pick a share channel for streams, videos and clips (or one for all)."
+    },
+    "test": {
+      "no-channels": "Pick your channels first.",
+      "no-game": "Game not found in this workspace."
+    },
+    "callback": {
+      "cancelled": "Adding the bot was cancelled.",
+      "expired": "That invite link expired or belongs to another session. Use “Check again” or add the bot once more.",
+      "no-bot": "The Discord bot is not configured on this server."
+    }
+  }
+}

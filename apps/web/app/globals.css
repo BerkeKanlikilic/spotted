@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+
+/* Dark by default (gamedev audience); shadcn-style tokens so components read from one palette. */
+:root {
+  color-scheme: dark;
+  --background: oklch(0.16 0.005 270);
+  --foreground: oklch(0.96 0.003 270);
+  --card: oklch(0.2 0.006 270);
+  --card-foreground: oklch(0.96 0.003 270);
+  --muted: oklch(0.25 0.008 270);
+  --muted-foreground: oklch(0.7 0.01 270);
+  --border: oklch(0.3 0.01 270);
+  --input: oklch(0.32 0.01 270);
+  --ring: oklch(0.65 0.15 280);
+  --primary: oklch(0.72 0.16 285);
+  --primary-foreground: oklch(0.16 0.02 285);
+  --secondary: oklch(0.27 0.01 270);
+  --secondary-foreground: oklch(0.94 0.003 270);
+  --destructive: oklch(0.63 0.2 25);
+  --success: oklch(0.72 0.16 150);
+  --warning: oklch(0.8 0.15 80);
+  --discord: oklch(0.58 0.2 274); /* Discord blurple */
+  --radius: 0.6rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-discord: var(--discord);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* The public site is dark by default: yellow lives in the type, the button and the stamp. */
+.site {
+  --sun: #ffd02e;
+  --ink: #1e1452;
+  --night: #150e3d;
+  --dusk: #241a5e;
+  --grape: #a98bff;
+  --site-night: var(--ink);
+  --site-deep: #2c2070;
+  --site-signal: var(--sun);
+  --site-mist: #d5cff0;
+  font-family: var(--font-site-body), var(--font-sans);
+}
+.site-display {
+  font-family: var(--font-site-display), var(--font-sans);
+  font-weight: 400;
+}
+.site-sun { background: var(--night); color: #fff; }
+.site-ink { background: var(--ink); color: #fff; }
+.site-paper { background: var(--dusk); color: #fff; }
+.site-sun .site-display, .site-paper .site-display { color: var(--sun); }
+.site a:focus-visible,
+.site button:focus-visible,
+.site summary:focus-visible,
+.site input:focus-visible,
+.site select:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+.site .site-cta {
+  height: 3.75rem;
+  border-radius: 0.9rem;
+  background: var(--sun);
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 800;
+  box-shadow: 0 5px 0 #a8831a;
+}
+.site .site-cta:hover { background: #ffdc5e; }
+.site .site-cta:active { translate: 0 3px; box-shadow: 0 2px 0 #a8831a; }
+.site-card {
+  position: relative;
+  padding: 1rem 1.15rem;
+  border-radius: 1rem;
+  background: var(--dusk);
+  color: #fff;
+  border: 2px solid #5a48b8;
+  box-shadow: 6px 6px 0 #0a0628;
+}
+.site-card-1 { z-index: 3; rotate: -2deg; }
+.site-card-2 { z-index: 2; rotate: 1.5deg; margin: 0.6rem 0 0 1.4rem; }
+.site-card-3 { z-index: 1; rotate: -1deg; margin: 0.6rem 1.2rem 0 -0.4rem; }
+.site-chip {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 0.4rem;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.site-stamp {
+  position: absolute;
+  z-index: 4;
+  top: -1.4rem;
+  right: -0.75rem;
+  padding: 0.15rem 0.7rem 0.3rem;
+  border: 4px solid var(--sun);
+  border-radius: 0.7rem;
+  color: var(--sun);
+  background: rgb(21 14 61 / 0.92);
+  font-family: var(--font-site-display), var(--font-sans);
+  font-size: 2.1rem;
+  line-height: 1.1;
+  rotate: 11deg;
+}
+.site-demo {
+  display: flex;
+  min-height: 7rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.08);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-card { animation: card-land 480ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both; }
+  .site-card-3 { animation-delay: 100ms; }
+  .site-card-2 { animation-delay: 240ms; }
+  .site-card-1 { animation-delay: 380ms; }
+  .site-stamp { animation: stamp-thud 320ms cubic-bezier(0.3, 0, 0.3, 1.4) 950ms both; }
+}
+@keyframes card-land {
+  from { opacity: 0; translate: 0 34px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes stamp-thud {
+  from { opacity: 0; scale: 2.6; }
+  to { opacity: 1; scale: 1; }
+}

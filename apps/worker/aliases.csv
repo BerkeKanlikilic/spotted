@@ -1,0 +1,37 @@
+steamAppId,game,kind,value,streams,creators,falsePositives,note
+499170,Order of the Sinking Star,alias,ootss,11,3,0,common abbreviation
+499170,Order of the Sinking Star,alias,sinking star,5,4,0,
+3883570,Invokyr,alias,jumanji,64,58,1,"people call it ""the Jumanji game""; risk: other Jumanji games outside their own category"
+3883570,Invokyr,alias,джуманджи,12,12,0,Russian for Jumanji (same risk)
+3883570,Invokyr,alias,インボキア,4,3,0,Japanese name
+3883570,Invokyr,alias,inokyr,6,1,0,common typo
+4691990,A Weird Game About Sausage,alias,sausage game,1,1,0,what people call it
+4691990,A Weird Game About Sausage,alias,game about a sausage,1,1,0,
+4691990,A Weird Game About Sausage,alias,sausage,10,9,2,"risky: one common word, also hits e.g. ""Sausage Blow"" — always moderated"
+4557380,Batomon Showdown,alias,batomon,19,16,1,short name
+3164500,Schedule I,alias,schedule one,8,7,0,"(""Schedule 1"" is now covered by the normalizer: +107)"
+2138720,REMATCH,alias,blue lock,13,11,0,"collab event; risk: Blue Lock games outside their own category"
+3180070,"No, I'm Not A Human",alias,im not human,5,5,0,
+3180070,"No, I'm Not A Human",alias,not a human,3,3,0,
+3180070,"No, I'm Not A Human",alias,no soy un humano,1,1,0,Spanish name
+3180070,"No, I'm Not A Human",alias,нет я не человек,1,1,0,Russian name
+5067360,Thank You Bus Driver,alias,bus driver,7,7,0,risk: other bus games outside their own category
+2185060,Two Point Museum,alias,tp museum,2,1,0,
+4656000,BOMBANANA!,alias,bomb banana,2,2,0,
+2444750,Shape of Dreams,alias,夢之形,1,1,0,Chinese name
+2119830,MISERY,reject,dark souls,,,,"title-only review 2026-10-17: ""The Burning Misery that is Dark Souls 3"""
+2317640,JUMP KING QUEST,alias,jkq,3,3,0,reviewed 2026-10-30
+4413070,Red Chat Ritual – TSUMIMI TIME,alias,つみみしかん,21,17,0,reviewed 2026-10-30
+4413070,Red Chat Ritual – TSUMIMI TIME,alias,tsumimi time,9,9,0,reviewed 2026-10-30
+4413070,Red Chat Ritual – TSUMIMI TIME,alias,tsumimi,6,6,0,reviewed 2026-10-30
+2138720,REMATCH,alias,remach,42,21,0,reviewed 2026-10-30
+513710,SCUM,alias,the last humans,50,9,0,reviewed 2026-10-30
+4557380,Batomon Showdown,alias,ハトモン,7,3,0,reviewed 2026-10-30
+4557380,Batomon Showdown,alias,batoman,6,3,0,reviewed 2026-10-30
+3883570,Invokyr,alias,魔骰遊戲,41,26,0,reviewed 2026-10-30
+4691990,A Weird Game About Sausage,alias,ソーセーシについての奇妙なケーム,8,6,0,reviewed 2026-10-30
+3180070,"No, I'm Not A Human",alias,are you human,7,6,0,reviewed 2026-10-30
+5067360,Thank You Bus Driver,alias,tybd,24,23,2,reviewed 2026-10-30
+4310610,The Skin Stapler,alias,stapler,32,26,1,reviewed 2026-10-30
+4310610,The Skin Stapler,alias,stapled,7,7,0,reviewed 2026-10-30
+4096830,S.O.N.A.R. - Submarine Operators Not Actually Ready,alias,sonar,10,9,0,reviewed 2026-10-30

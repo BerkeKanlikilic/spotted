@@ -1,0 +1,38 @@
+# spotted dashboard (apps/web, Next.js standalone server).
+# Build: docker build -f Dockerfile.web -t spotted-web .
+# Never migrates: the worker's pre-deploy runs `prisma migrate deploy`. Config comes from env vars only.
+
+FROM node:24-trixie-slim AS base
+WORKDIR /app
+RUN corepack enable
+
+FROM base AS build
+# Every workspace manifest (the lockfile covers them all); only the web app and what it depends on
+# is installed. @spotted/db's postinstall generates the Prisma client.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml prisma.config.ts ./
+COPY packages/db/package.json packages/db/prisma.config.ts packages/db/
+COPY packages/db/prisma packages/db/prisma
+COPY packages/core/package.json packages/core/
+COPY apps/worker/package.json apps/worker/
+COPY apps/web/package.json apps/web/
+ENV WEB="--filter=@spotted/web... --filter=spotted"
+RUN pnpm install --frozen-lockfile $WEB
+COPY tsconfig.base.json ./
+COPY packages/db/tsconfig.build.json packages/db/
+COPY packages/db/src packages/db/src
+COPY packages/core/tsconfig.build.json packages/core/
+COPY packages/core/src packages/core/src
+COPY apps/web apps/web
+ENV NEXT_TELEMETRY_DISABLED=1
+# db → core (dist/, which the web app imports), then the Next.js standalone build.
+RUN pnpm -F "@spotted/web^..." build && pnpm -F @spotted/web build
+
+FROM base AS runtime
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
+ENV NODE_OPTIONS=--max-old-space-size=256
+# The standalone folder keeps its build path: pnpm's node_modules in it are symlinks by absolute path.
+COPY --from=build --chown=node:node /app/apps/web/.next/standalone /app/apps/web/.next/standalone
+COPY --from=build --chown=node:node /app/apps/web/.next/static /app/apps/web/.next/standalone/apps/web/.next/static
+USER node
+EXPOSE 3000
+CMD ["node", "apps/web/.next/standalone/apps/web/server.js"]

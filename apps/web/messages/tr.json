@@ -1,0 +1,435 @@
+{
+  "Meta": {
+    "description": "Biri bağımsız oyununu yayınladığında ya da videosunu yaptığında Discord’undan haberin olsun."
+  },
+  "Common": {
+    "language": "Dil",
+    "saved": "Kaydedildi.",
+    "saving": "Kaydediliyor…",
+    "continue": "Devam et",
+    "close": "Kapat",
+    "older": "Daha eski",
+    "category": "kategori",
+    "titleOnly": "yalnızca başlık",
+    "steam": "Steam {id}"
+  },
+  "Legal": {
+    "home": "Spotted’a dön",
+    "draft": "Taslak: bu sayfa henüz hukuki incelemeden geçmedi.",
+    "englishOnly": "Bu sayfa şimdilik yalnızca İngilizce.",
+    "privacyTitle": "Gizlilik politikası",
+    "termsTitle": "Kullanım koşulları"
+  },
+  "Waitlist": {
+    "label": "E-posta adresi",
+    "placeholder": "sen@oyunun.com",
+    "submit": "Bekleme listesine katıl",
+    "note": "Bunu yalnızca Spotted açıldığında sana haber vermek için kullanırız.",
+    "ok": "Listedesin. Spotted açıldığında sana e-posta göndereceğiz.",
+    "invalid": "Geçerli bir e-posta adresi gir.",
+    "slow": "Çok fazla deneme yapıldı. Bir dakika bekleyip tekrar dene."
+  },
+  "SignIn": {
+    "button": "Discord ile giriş yap",
+    "opening": "Discord açılıyor…"
+  },
+  "Home": {
+    "title": "Spotted: biri oyununu oynadığı an haberin olsun",
+    "byline": "açık kaynak",
+    "headline": "Biri oyununu oynuyor.",
+    "lede": "Spotted, bağımsız oyununun Twitch, Kick ve YouTube’daki yayınlarını, videolarını ve kliplerini bulur, Discord’undan haber verir.",
+    "startFree": "Discord ile ücretsiz başla",
+    "scopes": "Tek oyun için ücretsiz. Beş dakikada kurulur.",
+    "closed": "Yeni kayıtlar şimdilik durduruldu. E-postanı bırak, açıldığında haber verelim. Hesabın var mı? Aşağıdan giriş yap.",
+    "cta": "Kimler oynuyor, gel gör.",
+    "footer": "Spotted açık kaynaklıdır.",
+    "privacy": "Gizlilik",
+    "terms": "Koşullar",
+    "errors": {
+      "sign-in": "Discord ile giriş yapılamadı. Tekrar dene.",
+      "access_denied": "Discord girişini iptal ettin.",
+      "other": "Giriş yapılamadı. Tekrar dene."
+    },
+    "approve": "Onayla ve Paylaş",
+    "reject": "Reddet",
+    "share": "Onayla ve Paylaş",
+    "block": "Engelle",
+    "sampleNote": "Örnek bildirimler. Yayıncılar ve oyunlar gerçek değil.",
+    "cards": {
+      "one": {
+        "title": "bu minik korku oyununu ilk kez oynuyorum",
+        "meta": "ayla_plays, 37 izleyici, şu an yayında"
+      },
+      "two": {
+        "title": "Steam’deki en garip demoyu denedim",
+        "meta": "mert_exe, yeni video"
+      },
+      "three": {
+        "title": "trenden kaçmamız mı gerekiyor??",
+        "meta": "noctis_live, 12 izleyici, şu an yayında"
+      }
+    },
+    "problem": {
+      "title": "Çoğu yayın oyununun adını hiç söylemiyor.",
+      "body": "Bir haftada yaklaşık 40 oyunun 24.529 yayınını ölçtük. Başlıkların yalnızca üçte biri oyunun adını geçiriyordu. Geri kalanını Twitch’te gezinerek bulamazsın. Spotted oyununun kategorisini de izler, senin bakmayacağın yerlere bakar.",
+      "listLabel": "Oyunun adını geçirmeyen örnek yayın başlıkları",
+      "titles": {
+        "one": "sohbetle korkunç cuma!!",
+        "two": "bugün yeni bir şey deniyoruz",
+        "three": "bağımsız korku gecesi 👻"
+      }
+    },
+    "how": {
+      "title": "Beş dakikada kur",
+      "channels": {
+        "moderation": "#moderasyon",
+        "streams": "#yayinlar",
+        "videos": "#videolar"
+      },
+      "step1": {
+        "title": "1. Steam bağlantını yapıştır",
+        "body": "Oyununu buluruz ve aranacak adları öneririz. Demolar da olur."
+      },
+      "step2": {
+        "title": "2. Botu Discord’una ekle",
+        "body": "Sonuçları kontrol etmek için özel bir kanal, paylaşmak için de kanallar seç."
+      },
+      "step3": {
+        "title": "3. Sevdiklerini onayla",
+        "body": "Tek tıkla topluluğunla paylaş. Tek tıkla bir kanalı tamamen engelle."
+      }
+    },
+    "receipts": {
+      "title": "Kanıtların elinde olsun.",
+      "body": "Onayladığın her yayın, video ve klip, bulduğumuz andaki başlığı ve izleyici sayısıyla panelinde kalır. Bir yayıncı, festival ya da basın kiti istediğinde hepsini CSV olarak dışa aktar.",
+      "caption": "Örnek grafik. Seninki günlük onaylı içeriklerini gösterir."
+    },
+    "faq": {
+      "title": "Sorular",
+      "free": {
+        "q": "Ücretsiz mi?",
+        "a": "Evet, tek oyun için. İleride ücretli planlar ekleyebiliriz; kullandığın bir şey ücretli olmadan önce sana haber veririz."
+      },
+      "discord": {
+        "q": "Discord sunucusu gerekiyor mu?",
+        "a": "Evet. Bildirimler oraya gelir, bu yüzden yönettiğin bir sunucu gerekir. Bir dakikada özel bir sunucu açabilirsin."
+      },
+      "category": {
+        "q": "Oyunumun henüz Twitch kategorisi yok. Çalışır mı?",
+        "a": "Evet, yayın başlıklarını okuyarak; yani hepsini göremezsin. Kategori açıldığında ona geçer ve sana haber veririz."
+      },
+      "accuracy": {
+        "q": "Oyunumla ilgisi olmayan şeyler de bulur mu?",
+        "a": "Bazen, özellikle oyununun adında yaygın kelimeler varsa. Bunlar senin onayını bekler, bir kanalı da tek tıkla engelleyebilirsin."
+      },
+      "turkey": {
+        "q": "Bulunduğum yerde Discord engelli.",
+        "a": "Spotted bizim sunucularımızda çalışır, yani bildirimlerin yine gönderilir. Okumak için Discord’a kendi yönteminle erişmen gerekir."
+      }
+    }
+  },
+  "App": {
+    "workspace": "Çalışma alanı",
+    "signOut": "Çıkış yap",
+    "nav": {
+      "label": "Ana menü",
+      "overview": "Genel bakış",
+      "coverage": "İçerikler",
+      "moderation": "Moderasyon",
+      "settings": "Ayarlar"
+    }
+  },
+  "Status": {
+    "pending": "Bekliyor",
+    "approved_shared": "Paylaşıldı",
+    "approved_silent": "Sessizce onaylandı",
+    "auto_approved": "Otomatik onaylandı",
+    "rejected": "Reddedildi",
+    "blocked": "Engellendi"
+  },
+  "ModerateButtons": {
+    "share": "Onayla ve Paylaş",
+    "silent": "Sessizce Onayla",
+    "reject": "Reddet",
+    "block": "Engelle",
+    "blockConfirm": "Kanal engellensin mi: {creator}? Yeni içerikleri görünmez; engeli Ayarlar’dan kaldırabilirsin."
+  },
+  "CoverageCard": {
+    "generic": "Yaygın ad: dikkatlice kontrol et",
+    "removed": "(video YouTube’dan kaldırıldı)",
+    "untitled": "(başlıksız)",
+    "unknownChannel": "Bilinmeyen kanal",
+    "viewers": "{count, number} izleyici",
+    "views": "{count, number} görüntülenme",
+    "match": {
+      "category": "Oyunun kategorisinde",
+      "title": "Başlıkta oyunun adı geçiyor",
+      "alias": "Başlıkta takma ad kullanılıyor",
+      "description": "Açıklamada oyunun adı geçiyor",
+      "steam_link": "Steam sayfasına bağlantı veriyor",
+      "creator_stream": "Onaylı bir yayın sırasında kliplendi; başka bir oyunu gösteriyor olabilir"
+    }
+  },
+  "CoverageFilters": {
+    "game": "Oyun",
+    "allGames": "Tüm oyunlar",
+    "platform": "Platform",
+    "type": "Tür",
+    "status": "Durum",
+    "all": "Tümü",
+    "streams": "Yayınlar",
+    "videos": "Videolar",
+    "clips": "Klipler",
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "apply": "Uygula"
+  },
+  "CoveragePage": {
+    "title": "İçerikler",
+    "lede": "Bulduğumuz her yayın ve video, bulduğumuz andaki haliyle.",
+    "export": "Onaylananları dışa aktar (CSV)",
+    "emptyTitle": "Burada bir şey yok",
+    "emptyBody": "Bu filtrelere uyan içerik henüz yok."
+  },
+  "DashboardPage": {
+    "metaTitle": "Panel",
+    "title": "Oyunların",
+    "lede": "Bu oyunların yayınları ve videoları Discord’una gelir.",
+    "setupUnfinished": "Kurulum henüz bitmedi. <link>Kuruluma devam et</link>.",
+    "noGameTitle": "Henüz oyun yok",
+    "noGameBody": "Sıradaki adım, oyununu Steam sayfasından eklemek.",
+    "tracking": "takip ediliyor",
+    "paused": "duraklatıldı",
+    "noSteam": "Steam uygulaması yok",
+    "approved": "Onaylanan içerikler",
+    "days": "{count} gün",
+    "items": "Onaylanan içerik",
+    "itemsNote": "Yayınlar ve videolar",
+    "peak": "En yüksek zirve",
+    "peakNote": "Tek yayındaki izleyici",
+    "total": "Toplam izleyici",
+    "totalNote": "Yayın zirvelerinin toplamı",
+    "noApproved": "Bu dönemde henüz onaylanan içerik yok.",
+    "topCreators": "En çok içerik üretenler",
+    "creator": "İçerik üreticisi",
+    "itemsColumn": "İçerik",
+    "peakColumn": "Zirve izleyici"
+  },
+  "DailyChart": {
+    "label": "Platforma göre günlük onaylanan içerik; sayılar aşağıdaki tabloda",
+    "noCoverage": "İçerik yok",
+    "showTable": "Tablo olarak göster",
+    "day": "Gün"
+  },
+  "ModerationPage": {
+    "title": "Moderasyon",
+    "nothing": "Bekleyen bir şey yok.",
+    "waiting": "{count, number} içerik bekliyor.",
+    "lede": "Discord butonlarıyla aynı işlemler; biri değişince diğeri de güncellenir.",
+    "emptyTitle": "Hepsi tamam",
+    "emptyBody": "Yeni olası içerikler burada ve Discord moderasyon kanalında görünür."
+  },
+  "OnboardingPage": {
+    "metaTitle": "Kurulum",
+    "title": "Spotted’ı kur",
+    "lede": "Beş kısa adım; çıkıp geri gelebilirsin, ilerlemen kaybolmaz.",
+    "trackedWith": "Takip edilen kelimeler: {keywords}.",
+    "trackedWithAliases": "Takip edilen kelimeler: {keywords}; takma adlar: {aliases}.",
+    "noBot": "Discord botu bu sunucuda henüz yapılandırılmamış (DISCORD_BOT_TOKEN).",
+    "serversError": "Discord sunucuların yüklenemedi ({error}). Çıkış yapıp tekrar giriş yapmak genelde sorunu çözer.",
+    "connected": "Bot eklendi ve sunucu bağlandı.",
+    "connectFirst": "Önce bir Discord sunucusu bağla (<link>Discord adımı</link>).",
+    "channelsError": "Sunucunun kanalları okunamadı ({server}): {error}"
+  },
+  "Stepper": {
+    "game": "Oyun",
+    "readiness": "Hazırlık",
+    "discord": "Discord",
+    "channels": "Kanallar",
+    "test": "Test"
+  },
+  "GameStep": {
+    "title": "Oyununu ekle",
+    "lede": "Steam mağaza bağlantısını (ya da app id’sini) yapıştır. Demo bağlantısı da olur: tam oyunu takip ederiz.",
+    "inputLabel": "Steam mağaza bağlantısı ya da app id",
+    "find": "Bul",
+    "demoNote": "Demo bağlantısı: tam oyunu takip ederiz.",
+    "keywords": "Anahtar kelimeler",
+    "keywordsHelp": "Oyunu bu şekilde anan yayın ve video başlıkları yakalanır (büyük-küçük harf, aksan ve boşluklar önemli değil).",
+    "keywordPlaceholder": "Bir anahtar kelime yaz ve Enter’a bas",
+    "aliases": "Takma adlar (isteğe bağlı)",
+    "aliasesHelp": "Oyuncuların oyuna verdiği başka adlar, örneğin bir lakap ya da kısaltma.",
+    "aliasPlaceholder": "Bir takma ad yaz ve Enter’a bas",
+    "generic": "“{words}” yaygın bir kelime, bu yüzden onu başka anlamda kullanan başlıklar da eşleşir. Bu eşleşmeler her zaman senin onayını bekler; “{first} oyunu” gibi bir takma ad da işe yarar.",
+    "track": "Takip et: {game}"
+  },
+  "ReadinessStep": {
+    "title": "Oyununu ne kadar iyi bulabiliriz? ({name})",
+    "lede": "Oyunun kategorisi varsa yayınları kategoriden, yoksa başlıktan buluruz. Her gün yeniden kontrol eder, otomatik olarak geçiş yaparız.",
+    "twitch": {
+      "found": "Twitch’te kategori var ({name}): içindeki her yayın, başlığı ne olursa olsun takip edilir.",
+      "missingOnIgdb": "Henüz Twitch kategorisi yok. Başlığında oyunun adı geçen yayınlar yine de bulunur (ölçümlerimize göre bir oyunun yayınlarının yaklaşık üçte biri). Twitch kategorilerini IGDB’den alır, oyunun zaten IGDB’de; Twitch genelde çıkıştan sonra ya da oyun ilgi görmeye başlayınca ekler. Ayrıntılar <help>Twitch’in yardım sayfasında</help>.",
+      "missingNoIgdb": "Henüz Twitch kategorisi yok. Başlığında oyunun adı geçen yayınlar yine de bulunur (ölçümlerimize göre bir oyunun yayınlarının yaklaşık üçte biri). Twitch kategorilerini IGDB’den alır, bu yüzden <igdb>oyununu IGDB’ye ekle</igdb> (IGDB moderatörleri inceler). Ayrıntılar <help>Twitch’in yardım sayfasında</help>.",
+      "unknown": "Twitch’i şu an kontrol edemedik. Başlık eşleştirmesi her durumda çalışır; her gün yeniden kontrol ederiz."
+    },
+    "kick": {
+      "found": "Kick’te kategori var ({name}): içindeki her yayın takip edilir.",
+      "missing": "Henüz Kick kategorisi yok; yayınlar başlıktan bulunur. Kick, kategorileri istek üzerine ekler: oyununun adı ve Steam bağlantısıyla şu adrese e-posta gönder: <mail>{email}</mail> (<help>Kick’in yardım sayfası</help>).",
+      "unknown": "Kick’i şu an kontrol edemedik. Başlık eşleştirmesi her durumda çalışır; her gün yeniden kontrol ederiz."
+    },
+    "youtube": "Oyunun adını geçiren ya da Steam sayfasına bağlantı veren videolar için günde bir kez arama yapılır."
+  },
+  "DiscordStep": {
+    "title": "Discord sunucunu bağla",
+    "lede": "Bot yeni içerikleri oraya gönderir. Yalnızca ona verdiğin kanalları görmek, mesaj göndermek ve bağlantı yerleştirmek için izin ister. Sunucuyu Yönet iznine sahip olduğun sunucular listelenir.",
+    "connectedTo": "Bağlı sunucu: <b>{name}</b>.",
+    "noServers": "Henüz yönettiğin bir Discord sunucusu yok. Discord’da bir tane oluştur (sunucu listesindeki +), sonra bu sayfayı yenile.",
+    "connected": "bağlı",
+    "botIn": "bot sunucuda",
+    "connect": "Bağla",
+    "connecting": "Bağlanıyor…",
+    "addBot": "Botu ekle",
+    "checkHint": "Başka bir sekmede mi ekledin? Şimdi kontrol et.",
+    "checkAgain": "Tekrar kontrol et",
+    "checking": "Kontrol ediliyor…"
+  },
+  "ChannelsStep": {
+    "privateTag": "(özel)",
+    "cantPost": "bot mesaj gönderemiyor",
+    "choose": "Bir kanal seç…",
+    "title": "Kanalları seç ({server})",
+    "lede": "Moderasyon kanalına olası içerikler Onayla / Reddet / Engelle butonlarıyla gelir; onaylanan içerikler paylaşım kanallarında paylaşılır.",
+    "noChannels": "Bot bu sunucuda hiç metin kanalı göremiyor: {server}. Rolünü kontrol edip sayfayı yenile.",
+    "moderation": "Moderasyon kanalı",
+    "publicWarning": "Sunucudaki herkes bu kanalı görebilir, gören herkes de butonlara tıklayabilir. Moderatörlere özel bir kanal daha güvenli.",
+    "single": "Tüm paylaşımlar için tek kanal (yayınlar, videolar ve klipler)",
+    "share": "Paylaşım kanalı",
+    "streams": "Yayınlar",
+    "videos": "Videolar",
+    "clips": "Klipler",
+    "missing": "Botun şu izni eksik: <b>{permissions}</b> (kanal: #{channel}). Kanal ayarlarından rolüne bu izni ver ya da başka bir kanal seç.",
+    "save": "Kanalları kaydet",
+    "permission": {
+      "View Channel": "Kanalı Görüntüle",
+      "Send Messages": "Mesaj Gönder",
+      "Embed Links": "Bağlantı Yerleştir"
+    }
+  },
+  "TestStep": {
+    "title": "Test bildirimi gönder",
+    "lede": "Her paylaşım kanalına örnek bir paylaşım, moderasyon kanalına da butonları çalışan örnek bir yayın gider. Moderasyonun çalıştığını görmek için Discord’da butonlardan birine tıkla.",
+    "posted": "Gönderildi: {channel}.",
+    "aChannel": "bir kanal",
+    "done": "Kurulum tamam. Oyununla ilgili yeni içerikler bulundukça Discord’da görünecek.",
+    "sending": "Gönderiliyor…",
+    "send": "Test bildirimi gönder",
+    "again": "Bir test daha gönder",
+    "dashboard": "Panele git"
+  },
+  "SettingsPage": {
+    "title": "Ayarlar",
+    "yourServer": "sunucun",
+    "channelsError": "Sunucunun kanalları okunamadı ({server}): {error}",
+    "connectHint": "Kanalları buradan değiştirmek için Discord sunucunu bağla (<link>Discord adımı</link>).",
+    "unknownChannel": "Bilinmeyen kanal"
+  },
+  "MatchingForm": {
+    "title": "Eşleştirme",
+    "lede": "Başlıklar oyununla tam kelime olarak eşleştirilir. Eleme kelimeleri bir eşleşmeyi iptal eder.",
+    "saved": "Kaydedildi. Bir sonraki kontrolde bunlar kullanılacak.",
+    "keywords": "Anahtar kelimeler",
+    "keywordsHelp": "Oyununun adı ya da adının bir parçası.",
+    "keywordPlaceholder": "Oyununun adı",
+    "aliases": "Takma adlar",
+    "aliasesHelp": "Bu oyunun başka adları, örneğin lakaplar ve çeviriler. Başka oyunlar olmaz.",
+    "aliasPlaceholder": "Lakaplar, çeviriler",
+    "rejectWords": "Eleme kelimeleri",
+    "rejectPlaceholder": "Adı benzeyen başka bir oyun",
+    "save": "Eşleştirmeyi kaydet"
+  },
+  "PolicyForm": {
+    "title": "Moderasyon kuralları",
+    "lede": "Moderasyon kuyruğunu neler atlayabilir.",
+    "auto": "Oyunumun kendi kategorisindeki yayınları otomatik onayla",
+    "minViewers": "Otomatik paylaşım için en az izleyici",
+    "save": "Kuralları kaydet"
+  },
+  "BotLanguageForm": {
+    "title": "Discord mesajlarının dili",
+    "lede": "Botun sunucunda yazdığı dil. Panel kendi dil seçimini kullanır.",
+    "label": "Dil",
+    "save": "Dili kaydet"
+  },
+  "BlockList": {
+    "title": "Engellenen kanallar",
+    "lede": "İçerikleri moderasyon kuyruğuna gelmez. Engeli kaldırmak yalnızca yeni içerikleri etkiler.",
+    "none": "Engellenen kanal yok.",
+    "view": "Engellenen kanalları gör ({count})",
+    "dialogTitle": "Engellenen kanallar ({count})",
+    "searchLabel": "Engellenen kanallarda ara",
+    "searchPlaceholder": "Kanal ara",
+    "unblock": "Engeli kaldır",
+    "noMatch": "Eşleşen engelli kanal yok: “{query}”."
+  },
+  "ReadinessPanel": {
+    "title": "Hazırlık",
+    "lastChecked": "Son kontrol: {time} UTC; her gün yeniden kontrol ederiz.",
+    "notChecked": "Henüz kontrol edilmedi.",
+    "recheck": "Şimdi kontrol et",
+    "checking": "Kontrol ediliyor…"
+  },
+  "TagInput": {
+    "remove": "Kaldır: {item}"
+  },
+  "Errors": {
+    "tooFast": "Çok fazla istek yapıldı. Bir dakika bekleyip tekrar dene.",
+    "unknownAction": "Bilinmeyen işlem.",
+    "noDiscordLink": "Discord hesabın bağlı değil; çıkış yapıp tekrar giriş yap.",
+    "itemGone": "Bu içerik artık yok.",
+    "noBot": "Discord botu bu sunucuda yapılandırılmamış (DISCORD_BOT_TOKEN).",
+    "steamRef": "Oyununun Steam mağaza bağlantısını (store.steampowered.com/app/…) ya da app id’sini yapıştır.",
+    "steamNotFound": "Steam’de bu id ile bir uygulama yok ya da ABD mağazasında gizli.",
+    "planLimit": "Ücretsiz plan tek oyunu kapsar ve bu çalışma alanında zaten bir oyun var.",
+    "gameExists": "Bu çalışma alanı o oyunu zaten takip ediyor.",
+    "addGameFirst": "Önce oyununu ekle.",
+    "checkLists": "Listeleri kontrol et.",
+    "minViewers": "En az izleyici 0 ya da daha büyük bir tam sayı olmalı.",
+    "notBlocked": "Bu kanal artık engelli değil.",
+    "badLanguage": "Listedeki dillerden birini seç.",
+    "guildTaken": "Bu Discord sunucusu başka bir Spotted çalışma alanına bağlı.",
+    "word": {
+      "keywordLimit": "Planın oyun başına en fazla {limit} anahtar kelimeye izin veriyor.",
+      "aliasLimit": "Planın oyun başına en fazla {limit} takma ada izin veriyor.",
+      "keywordLength": "Anahtar kelimeler {max} karakterden kısa olmalı.",
+      "aliasLength": "Takma adlar {max} karakterden kısa olmalı.",
+      "noKeyword": "Bir oyunun en az bir anahtar kelimesi olmalı.",
+      "notInName": "“{word}” oyununun adında geçmiyor. Anahtar kelimeler oyunun adından gelir; lakaplar ve çeviriler takma adlara yazılır.",
+      "tooCommon": "“{word}” tek başına eşleştirmek için fazla yaygın. “{example}” gibi daha uzun bir ifade kullan.",
+      "otherGame": "“{word}” başka bir oyun ({game}). Çalışma alanının planı yalnızca kendi oyunlarını kapsar."
+    },
+    "account": {
+      "unknownAge": "Discord hesabının yaşını okuyamadık. Çıkış yapıp tekrar giriş yap.",
+      "tooNew": "Discord hesabın {age} günlük. Ücretsiz planın adil kalması için oyun eklemek isteyen hesaplar en az {minDays} günlük olmalı. Oyununu {left} gün sonra ekleyebilirsin."
+    },
+    "connect": {
+      "not-manager": "Bu sunucuyu bağlamak için orada Sunucuyu Yönet iznin olmalı.",
+      "bot-missing": "Bot henüz bu sunucuda değil. Ekleyip tekrar kontrol et.",
+      "taken": "Bu Discord sunucusu başka bir Spotted çalışma alanına bağlı."
+    },
+    "channels": {
+      "no-game": "Önce oyununu ekle.",
+      "no-guild": "Önce bir Discord sunucusu bağla.",
+      "bad-channel": "Bağlı sunucundaki metin kanallarından seç.",
+      "no-share": "Yayınlar, videolar ve klipler için birer paylaşım kanalı seç (ya da hepsi için tek kanal)."
+    },
+    "test": {
+      "no-channels": "Önce kanallarını seç.",
+      "no-game": "Oyun bu çalışma alanında bulunamadı."
+    },
+    "callback": {
+      "cancelled": "Bot ekleme iptal edildi.",
+      "expired": "Bu davet bağlantısının süresi dolmuş ya da başka bir oturuma ait. “Tekrar kontrol et”i kullan ya da botu yeniden ekle.",
+      "no-bot": "Discord botu bu sunucuda yapılandırılmamış."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# Local Postgres for development:  docker compose up -d
+# Same major version and Debian base as Railway's Postgres image (railwayapp-templates/postgres-ssl).
+services:
+  postgres:
+    image: postgres:18-trixie
+    environment:
+      POSTGRES_USER: spotted
+      POSTGRES_PASSWORD: spotted
+      POSTGRES_DB: spotted
+    ports:
+      - "127.0.0.1:5432:5432"
+    # Postgres 18+ images keep PGDATA under /var/lib/postgresql/18/docker; mount the parent.
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spotted -d spotted"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  pgdata:

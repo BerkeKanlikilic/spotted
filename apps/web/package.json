@@ -1,0 +1,36 @@
+{
+  "name": "@spotted/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The dashboard: Discord sign-in, onboarding, coverage feed, moderation, stats, settings.",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm -F \"@spotted/web^...\" build && next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@spotted/core": "workspace:*",
+    "@spotted/db": "workspace:*",
+    "better-auth": "1.7.11",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.59.0",
+    "next": "16.4.2",
+    "next-intl": "4.14.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "tailwind-merge": "3.7.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "^24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^7.0.2"
+  }
+}

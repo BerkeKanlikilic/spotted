@@ -1,0 +1,41 @@
+{
+  "name": "@spotted/worker",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The poller: Twitch, Kick and YouTube → sightings and coverage items; the Discord bot (queue, shares, button clicks).",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm -F @spotted/db migrate:deploy && tsx watch --conditions=@spotted/source src/index.ts",
+    "start": "pnpm -F @spotted/db migrate:deploy && tsx --conditions=@spotted/source src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start:prod": "node dist/src/index.js",
+    "test:discord": "tsx --conditions=@spotted/source scripts/test-discord.ts",
+    "check:providers": "tsx --conditions=@spotted/source scripts/check-providers.ts",
+    "game": "tsx --conditions=@spotted/source scripts/game.ts",
+    "watchlist:suggest": "tsx --conditions=@spotted/source scripts/watchlist-suggest.ts",
+    "watchlist:import": "tsx --conditions=@spotted/source scripts/watchlist-import.ts",
+    "report:accuracy": "tsx --conditions=@spotted/source scripts/report-accuracy.ts",
+    "report:title-only": "tsx --conditions=@spotted/source scripts/report-title-only.ts",
+    "report:keywords": "tsx --conditions=@spotted/source scripts/report-keywords.ts",
+    "aliases:suggest": "tsx --conditions=@spotted/source scripts/aliases-suggest.ts",
+    "aliases:import": "tsx --conditions=@spotted/source scripts/aliases-import.ts",
+    "block": "tsx --conditions=@spotted/source scripts/block.ts",
+    "discord:channels": "tsx --conditions=@spotted/source scripts/discord-channels.ts",
+    "coverage:e2e": "tsx --conditions=@spotted/source scripts/coverage-e2e.ts",
+    "youtube": "tsx --conditions=@spotted/source scripts/youtube.ts",
+    "workspace": "tsx --conditions=@spotted/source scripts/workspace.ts",
+    "dev:session": "tsx --conditions=@spotted/source scripts/dev-session.ts"
+  },
+  "dependencies": {
+    "@spotted/core": "workspace:*",
+    "@spotted/db": "workspace:*",
+    "@discordjs/core": "2.6.0",
+    "@discordjs/rest": "2.6.3",
+    "@discordjs/ws": "2.0.4",
+    "@nekiro/kick-api": "3.0.1",
+    "@twurple/api": "8.2.0",
+    "@twurple/auth": "8.2.0",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  }
+}

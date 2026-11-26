@@ -1,0 +1,25 @@
+{
+  "name": "@spotted/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Platform-agnostic domain code shared by the worker and the web app: matcher, coverage rules, moderation, plan limits, shared types.",
+  "type": "module",
+  "exports": {
+    "./*": {
+      "@spotted/source": "./src/*.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@spotted/db": "workspace:*",
+    "@discordjs/rest": "2.6.3",
+    "@nekiro/kick-api": "3.0.1",
+    "@twurple/api": "8.2.0",
+    "@twurple/auth": "8.2.0",
+    "pino": "^10.4.0",
+    "pino-pretty": "^13.2.0"
+  }
+}

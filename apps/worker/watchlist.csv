@@ -1,0 +1,50 @@
+group,name,steamAppId,twitchCategoryId,releaseDate,genres,matchConfidence,twitchRank
+A,JUMP KING QUEST,2317640,1945019091,2026-05-25,"Action; Adventure; Indie; RPG",exact,325
+A,Cosmo Tales,3601630,1164375658,2026-09-03,"Action; Adventure; Indie; Early Access",exact,329
+A,Purrrifiers: Cleaning Chaos,2117430,2126187404,2026-08-24,"Casual; Indie; Simulation",exact,354
+A,MISERY,2119830,155820977,2025-10-23,"Action; Adventure; Indie; Massively Multiplayer; Simulation",exact,367
+A,Two Point Museum,2185060,1433665303,2025-03-04,"Casual; Indie; Simulation; Strategy",exact,379
+A,Chinese Street Food Legend,3584920,1219046189,2026-08-14,"Casual; Indie; Simulation",exact,383
+A,Order of the Sinking Star,499170,718286993,2026-10-08,"Adventure; Indie; Strategy",exact,390
+A,REMATCH,2138720,1362102608,2025-06-19,"Action; Indie; Sports","exact (2 same-name apps; first taken)",393
+A,Well Dweller,3699590,601612659,2026-09-22,"Action; Adventure; Indie; RPG",exact,398
+A,Emberward,2459550,637947646,2026-09-17,"Indie; Strategy; Free To Play",exact,402
+A,over the hill,2929250,2088318578,2026-10-14,"Adventure; Casual; Indie; Racing; Simulation; Sports",exact,414
+A,Invokyr,3883570,1987792797,2026-10-08,"Action; Adventure; Indie; Simulation; Free To Play; Early Access",exact,437
+A,Don't Drop The Cake,3160640,483253897,2026-08-30,"Action; Adventure; Indie; Simulation",exact,450
+A,A Weird Game About Sausage,4691990,1429246898,2026-05-21,"Action; Casual; Indie; Simulation",exact,454
+A,SCUM,513710,495811,2025-06-17,"Action; Adventure; Indie; Massively Multiplayer",exact,460
+A,Carnival Hunt,1181550,149675302,2026-07-23,"Action; Indie; Strategy; Early Access",exact,461
+A,"No, I'm Not A Human",3180070,2115231542,2025-09-15,"Indie; Simulation",exact,463
+A,Thank You Bus Driver,5067360,2058999027,2026-10-14,Indie,exact,473
+A,Batomon Showdown,4557380,903469103,2026-09-15,"Casual; Indie; Strategy",exact,512
+A,Schedule I,3164500,1584836809,2025-03-24,"Action; Indie; Simulation; Strategy; Early Access",exact,517
+A,Monkey Bizniz,4425550,1263724255,2026-10-12,"Action; Adventure; Casual; Indie; Simulation",exact,525
+A,Creature Kitchen,3097300,1049660771,2026-02-06,"Casual; Indie; Simulation",exact,527
+A,Spiritus Sancti,3954460,1959325619,2026-09-10,"Action; Adventure; Indie",exact,533
+A,The Skin Stapler,4310610,318184140,2026-08-06,"Action; Indie",exact,548
+A,BOMBANANA!,4656000,921298138,2026-09-02,"Casual; Indie",exact,550
+A,Dinoblade,3440070,980422880,2026-07-23,"Action; Indie; RPG",exact,551
+A,Obsessed: Night Shift,3831660,510749898,2025-08-20,"Adventure; Indie",exact,552
+A,Mewgenics,686060,75115,2026-02-10,"Adventure; Indie; RPG; Simulation; Strategy",exact,560
+A,Relic Arena,2654490,851448962,2026-05-07,"Action; Casual; Indie; Strategy; Free To Play",exact,564
+A,LOVE ETERNAL,3010610,496871435,2026-02-19,"Adventure; Indie",exact,571
+A,Timberborn,1062090,514891,2026-03-12,"Indie; Simulation; Strategy",exact,584
+A,Funnel Runners,3712080,789588840,2026-07-16,"Action; Indie; Simulation; Early Access",exact,588
+A,Shape of Dreams,2444750,441530517,2025-09-10,"Action; Adventure; Indie; RPG",exact,589
+B,S.O.N.A.R. - Submarine Operators Not Actually Ready,4096830,,"Oct 29, 2026",,"picked from Steam popular upcoming (Indie), no Twitch category",
+B,Red Chat Ritual – TSUMIMI TIME,4413070,,"Oct 22, 2026",,"picked from Steam popular upcoming (Indie), no Twitch category",
+B,Loop Dungeon - Incremental,4621970,,"Oct 19, 2026",,"picked from Steam popular upcoming (Indie), no Twitch category",
+B,One Way Tickets,4817620,,October 2026,,"picked from Steam popular upcoming (Indie), no Twitch category",
+B,Bathyscaphe,5332070,,"Oct 16, 2026",,"picked from Steam popular upcoming (Indie), no Twitch category",
+B,Dino Dome: Tidy Up!,5221770,,"Oct 16, 2026",,"picked from Steam popular upcoming (Indie), no Twitch category",
+B,Tin Can Escape Plan,4996760,,"Oct 16, 2026",,"picked from Steam popular upcoming (Indie), no Twitch category",
+B,Village Invaders,5273150,,"Oct 16, 2026",,"picked from Steam popular upcoming (Indie), no Twitch category",
+B,Demolition Empire,5139990,,"Oct 16, 2026",,"picked from Steam popular upcoming (Indie), no Twitch category",
+B,Nekomancer,5066530,,"Oct 16, 2026",,"picked from Steam popular upcoming (Indie), no Twitch category",
+B,Coin and Banner,5294660,,"Oct 16, 2026",,"picked from Steam popular upcoming (Indie), no Twitch category",
+B,The Debt We Sow,5357150,,"Oct 16, 2026",,"picked from Steam popular upcoming (Indie), no Twitch category",
+B,STICKSHOT: Comic War,5336280,,"Oct 16, 2026",,"picked from Steam popular upcoming (Indie), no Twitch category",
+B,Catch the Octopus,4952840,,"Oct 16, 2026",,"picked from Steam popular upcoming (Indie), no Twitch category",
+B,A Game About Needle In A Haystack,5321400,,"Oct 16, 2026",,"picked from Steam popular upcoming (Indie), no Twitch category",
+B,Inkpress,4950180,,"Oct 16, 2026",,"picked from Steam popular upcoming (Indie), no Twitch category",
